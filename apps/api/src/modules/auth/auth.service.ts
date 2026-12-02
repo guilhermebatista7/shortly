@@ -2,7 +2,6 @@ import { LoginInput, RegisterInput } from "./auth.schema.js";
 import { prisma } from "../../config/prisma.js";
 import bcrypt from "bcrypt";
 import { signAccessToken } from "../../utils/jwt.js";
-import { email } from "zod/v4";
 
 const SALT_ROUNDS = 10;
 

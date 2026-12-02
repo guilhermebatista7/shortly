@@ -2,8 +2,8 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import dotenv from "dotenv";
-import { testRouter } from "./routes/test.routes.js";
 import cookieParser from "cookie-parser";
+import authRouter from "./routes/auth.routes.js";
 
 dotenv.config();
 
@@ -21,7 +21,7 @@ app.use(
 app.use(express.json());
 
 // Rotas
-app.use("/api", testRouter);
+app.use("/api/auth", authRouter);
 
 app.listen(port, () => {
   console.log(`🚀 Shortly API rodando na porta ${port}`);
