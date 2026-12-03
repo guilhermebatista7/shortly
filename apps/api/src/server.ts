@@ -6,6 +6,8 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import linksRouter from "./routes/links.routes.js";
 import { LinksController } from "./modules/links/links.controller.js";
+import analyticsRouter from "./routes/analytics.routes.js";
+import { generallimiter } from "./middlewares/rate-limit.middleware.js";
 
 const linksController = new LinksController();
 
@@ -24,9 +26,12 @@ app.use(
 );
 app.use(express.json());
 
+app.use('/api', generallimiter);
+
 // Rotas
 app.use("/api/auth", authRouter);
 app.use("/api/links", linksRouter);
+app.use("/api/analytics", analyticsRouter);
 
 app.get("/:code", (req, res) => linksController.redirect(req, res));
 

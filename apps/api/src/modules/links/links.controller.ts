@@ -101,8 +101,11 @@ export class LinksController {
     }
 
     async redirect(req: Request, res: Response) {
+        const userAgent = req.headers["user-agent"];
+        const referer = req.headers.referer;
+
         try {
-            const result = await linkServive.resolveRedirect(req.params.code);
+            const result = await linkServive.resolveRedirect(req.params.code, userAgent, referer);
 
             if (result.requiresPassword) {
                 res.status(200).json({
@@ -134,10 +137,15 @@ export class LinksController {
             return;
         }
 
+        const userAgent = req.headers["user-agent"];
+        const referer = req.headers.referer;
+
         try {
             const result = await linkServive.verifyPasswordAndResolve(
                 req.params.code,
                 parsed.data.password,
+                userAgent, 
+                referer
             );
             res.status(200).json({ originalUrl: result.originalUrl });
         } catch (error) {

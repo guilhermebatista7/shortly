@@ -2,9 +2,12 @@ import { nanoid } from "nanoid";
 import { prisma } from "../../config/prisma.js";
 import { CreateLinkInput, UpdateLinkInput } from "./links.schema.js";
 import bcrypt from "bcrypt";
+import { AnalyticsService } from "../analytics/analytics.service.js";
 
 const RESERVED_CODES = new Set(['api', 'auth', 'links', 'analytics', 'health']);
 const SALT_ROUNDS = 10;
+
+const analyticsService = new AnalyticsService();
 
 function formatLink(link: {
     id: string;
@@ -111,7 +114,7 @@ export class LinkService {
 
         let passwordHash = existing.passwordHash;
         if(data.password === null){
-            passwordHash === null;
+            passwordHash = null;
         } else if (data.password !== undefined) {
             passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
         }
@@ -144,7 +147,7 @@ export class LinkService {
         await prisma.link.delete({ where: { id }});
     }
 
-    async resolveRedirect(shortCode: string){
+    async resolveRedirect(shortCode: string, userAgent?: string, referer?: string){
         const link = await prisma.link.findUnique({
             where: { shortCode },
         });
@@ -170,10 +173,12 @@ export class LinkService {
             data: { clickCount: { increment: 1 }},
         })
 
+        await analyticsService.recordClick(link.id, userAgent, referer);
+
         return { requiresPassword: false as const, originalUrl: link.originalUrl};
     }
 
-    async verifyPasswordAndResolve(shortCode: string, password: string){
+    async verifyPasswordAndResolve(shortCode: string, password: string, userAgent?: string, referer?: string){
         const link = await prisma.link.findUnique({
             where: { shortCode },
         });
@@ -199,6 +204,8 @@ export class LinkService {
             where: { id: link.id },
             data: { clickCount: { increment: 1 } },
         });
+
+        await analyticsService.recordClick(link.id, userAgent, referer);
 
         return { originalUrl: link.originalUrl };
     }
