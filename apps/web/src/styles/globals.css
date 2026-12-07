@@ -5,3 +5,25 @@
 :root {
   color-scheme: dark;
 }
+
+@layer components{
+  .card-surface{
+    @apply bg-zinc-900/60 border border-zinc-800 rounded-2xl p-6;
+  }
+
+  .input-base{
+    @apply w-full px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-indigo-500 transition-colors;
+  }
+
+  .btn-primary {
+    @apply w-full py-2 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm font-medium text-white transition-colors disabled:opacity-50 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply px-3 py-1.5 rounded-lg text-sm text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800/60 transition-colors;
+  }
+
+  .alert-error {
+    @apply text-sm text-red-400 bg-red-500/10 border border-red-500/20 p-2.5 rounded-lg;
+  }
+}
