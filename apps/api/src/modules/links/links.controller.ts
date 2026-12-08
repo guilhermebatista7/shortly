@@ -108,10 +108,8 @@ export class LinksController {
             const result = await linkServive.resolveRedirect(req.params.code, userAgent, referer);
 
             if (result.requiresPassword) {
-                res.status(200).json({
-                    requiresPassword: true,
-                    shortCode: result.shortCode,
-                });
+                const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+                res.redirect(302, `${frontendUrl}/unlock/${result.shortCode}`)
                 return;
             }
             res.redirect(302, result.originalUrl);

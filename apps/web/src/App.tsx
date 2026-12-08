@@ -3,6 +3,8 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./stores/useAuthSore"; 
 import { LoginPage } from "@/pages/auth/LoginPage";
 import { RegisterPage } from "@/pages/auth/RegisterPage";
+import { DashboardPage } from "./pages/dashboard/DashboardPage";
+import { UnlockLinkPage } from "./pages/links/UnlockLinkPage";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthStore();
@@ -26,10 +28,11 @@ export function App() {
           path="/dashboard"
           element={
             <PrivateRoute>
-              <div className="p-8">Dashboard em construção...</div>
+              <DashboardPage/>
             </PrivateRoute>
           }
         />
+        <Route path="/unlock/:code" element={<UnlockLinkPage/>} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
