@@ -8,6 +8,7 @@ import linksRouter from "./routes/links.routes.js";
 import { LinksController } from "./modules/links/links.controller.js";
 import analyticsRouter from "./routes/analytics.routes.js";
 import { generallimiter } from "./middlewares/rate-limit.middleware.js";
+import jobsRouter from "./routes/job.routes.js";
 
 const linksController = new LinksController();
 
@@ -32,6 +33,7 @@ app.use('/api', generallimiter);
 app.use("/api/auth", authRouter);
 app.use("/api/links", linksRouter);
 app.use("/api/analytics", analyticsRouter);
+app.use("/api/jobs", jobsRouter);
 
 app.get("/:code", (req, res) => linksController.redirect(req, res));
 
