@@ -27,7 +27,7 @@ export function UnlockLinkPage(){
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4 bg-zinc-950">
+        <div className="min-h-screen flex items-center justify-center p-4">
             <div className="w-full max-w-sm space-y-5 card-surface text-center">
                 <Lock className="w-8 h-8 text-amber-400 mx-auto"/>
                 <h1 className="text-lg font-bold">Link Protegido</h1>

@@ -78,7 +78,7 @@ export function DashboardPage() {
     }
 
     return (
-        <div className="min-h-screen bg-zinc-950 text-zinc-100 p-6 max-w-5xl mx-auto space-y-6">
+        <div className="min-h-screen p-6 max-w-5xl mx-auto space-y-6">
             <header className="flex items-center justify-between">
                 <h1 className="text-xl font-bold">Shortly - Olá, {user?.name}</h1>
                 <button onClick={logout} className="btn-ghost flex items-center gap-2">
