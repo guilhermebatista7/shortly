@@ -27,7 +27,7 @@ export function LoginPage() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="flex items-center justify-center p-4">
             <div className="w-full max-w-sm space-y-6 card-surface">
 
                 <div className="flex items-center gap-2 justify-center text-indigo-400">

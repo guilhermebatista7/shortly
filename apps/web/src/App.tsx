@@ -1,11 +1,13 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { useAuthStore } from "./stores/useAuthSore"; 
+import { HomePage } from "@/pages/home/homePage";
 import { LoginPage } from "@/pages/auth/LoginPage";
 import { RegisterPage } from "@/pages/auth/RegisterPage";
 import { DashboardPage } from "./pages/dashboard/DashboardPage";
 import { UnlockLinkPage } from "./pages/links/UnlockLinkPage";
 import { ParticleBg } from "./components/ParticleBg";
+import { Navbar } from "./components/Navbar";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthStore();
@@ -22,10 +24,12 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="min-h-dvh bg-zinc-950 text-zinc-100">
         <ParticleBg />
         <div className="relative z-10">
+          <Navbar />
           <Routes>
+            <Route path="/home" element={<HomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route

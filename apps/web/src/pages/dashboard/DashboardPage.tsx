@@ -1,6 +1,5 @@
 import { apiFetch } from "@/services/api";
-import { useAuthStore } from "@/stores/useAuthSore";
-import { Calendar, Copy, Lock, LogOut, QrCode, Trash2, X } from "lucide-react";
+import { Calendar, Copy, Lock, QrCode, Trash2, X } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useState } from "react";
 
@@ -24,7 +23,6 @@ interface Overview {
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export function DashboardPage() {
-    const { user, logout } = useAuthStore();
     const [links, setLinks] = useState<LinkItem[]>([]);
     const [overview, setOverview] = useState<Overview>({ totalLinks: 0, activeLinks: 0, totalClicks: 0 });
     const [qrCodeUrl, setQrCodeUrl] = useState<string | null>(null);
@@ -78,13 +76,7 @@ export function DashboardPage() {
     }
 
     return (
-        <div className="min-h-screen p-6 max-w-5xl mx-auto space-y-6">
-            <header className="flex items-center justify-between">
-                <h1 className="text-xl font-bold">Shortly - Olá, {user?.name}</h1>
-                <button onClick={logout} className="btn-ghost flex items-center gap-2">
-                    <LogOut className="w-4 h-4"/> Sair
-                </button>
-            </header>       
+        <div className="min-h-screen p-6 max-w-5xl mx-auto space-y-6">       
 
             <div className="grid grid-cols-3 gap-4">
                 <div className="card-surface">
