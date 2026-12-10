@@ -1,5 +1,5 @@
 import { useAuthStore } from "@/stores/useAuthSore";
-import { Home, Link2, LogOut, User2Icon } from "lucide-react";
+import { Home, Link2, LinkIcon, LogOut, User2Icon } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 export const Navbar = () => {
@@ -20,7 +20,11 @@ export const Navbar = () => {
                         <Home className="w-4 h-4" /> Home
                     </button>
 
-                    <button onClick={() => navigate("/perfil")} className="btn-ghost flex items-center gap-2">
+                    <button onClick={() => navigate("/dashboard")} className="btn-ghost flex items-center gap-2">
+                        <LinkIcon className="w-4 h-4" /> Meus Links
+                    </button>
+
+                    <button onClick={() => navigate("/profile")} className="btn-ghost flex items-center gap-2">
                         <User2Icon className="w-4 h-4" /> Perfil
                     </button>
 

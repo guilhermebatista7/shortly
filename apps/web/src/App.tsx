@@ -1,13 +1,14 @@
 import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
-import { useAuthStore } from "./stores/useAuthSore"; 
-import { HomePage } from "@/pages/home/homePage";
+import { useAuthStore } from "./stores/useAuthSore";
+import { HomePage } from "./pages/home/HomePage";
 import { LoginPage } from "@/pages/auth/LoginPage";
 import { RegisterPage } from "@/pages/auth/RegisterPage";
 import { DashboardPage } from "./pages/dashboard/DashboardPage";
 import { UnlockLinkPage } from "./pages/links/UnlockLinkPage";
 import { ParticleBg } from "./components/ParticleBg";
 import { Navbar } from "./components/Navbar";
+import { ProfilePage } from "./pages/profile/ProfilePage";
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuthStore();
@@ -33,15 +34,23 @@ export function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route
-              path="/dashboard"
+              path="/profile"
               element={
                 <PrivateRoute>
-                  <DashboardPage/>
+                  <ProfilePage />
                 </PrivateRoute>
               }
             />
-            <Route path="/unlock/:code" element={<UnlockLinkPage/>} />
-            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+            <Route
+              path="/dashboard"
+              element={
+                <PrivateRoute>
+                  <DashboardPage />
+                </PrivateRoute>
+              }
+            />
+            <Route path="/unlock/:code" element={<UnlockLinkPage />} />
+            <Route path="*" element={<Navigate to="/home" replace />} />
           </Routes>
         </div>
       </div>

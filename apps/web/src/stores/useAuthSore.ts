@@ -14,6 +14,7 @@ interface AuthState {
     login: (email: string, password: string) => Promise<void>;
     register: (name: string, email: string, password: string, confirmPassword: string) => Promise<void>;
     logout: () => Promise<void>;
+    updateProfile: (data: { name?: string; email?: string; password?: string }) => Promise<void>;
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
@@ -48,5 +49,13 @@ export const useAuthStore = create<AuthState>((set) => ({
     logout: async () => {
         await apiFetch("/api/auth/logout", { method: "POST" });
         set({ user: null });
+    },
+
+    updateProfile: async (data) => {
+        const res = await apiFetch<{ user: User }>("/api/auth/me", {
+            method: "PATCH",
+            body: JSON.stringify(data),
+        });
+        set({ user: res.user }); // Atualiza o estado global imediatamente
     },
 }))

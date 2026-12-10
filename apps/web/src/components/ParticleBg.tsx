@@ -64,7 +64,7 @@ export const ParticleBg = () => {
           density: {
             enable: true,
           },
-          value: 80,
+          value: 70,
         },
         opacity: {
           value: 0.5,

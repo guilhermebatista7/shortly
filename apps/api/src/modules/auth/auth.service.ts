@@ -1,4 +1,4 @@
-import { LoginInput, RegisterInput } from "./auth.schema.js";
+import { LoginInput, RegisterInput, UpdateProfileInput } from "./auth.schema.js";
 import { prisma } from "../../config/prisma.js";
 import bcrypt from "bcrypt";
 import { signAccessToken } from "../../utils/jwt.js";
@@ -68,6 +68,25 @@ export class AuthService {
         };
     }
 
+    async updateProfile(userId: string, data: UpdateProfileInput) {
+        const updateData: { name?: string; passwordHash?: string, email?: string } = {};
+        if (data.name) updateData.name = data.name;
+        if (data.password) updateData.passwordHash = await bcrypt.hash(data.password, SALT_ROUNDS);
+        if (data.email) {
+            const inUse = await prisma.user.findFirst({
+                where: { email: data.email, NOT: { id: userId } },
+            });
+            if (inUse) throw new Error("EMAIL_ALREADY_EXISTS");
+            updateData.email = data.email;
+        }
+
+        return prisma.user.update({
+            where: { id: userId },
+            data: updateData,
+            select: { id: true, name: true, email: true, createdAt: true },
+        });
+    }
+
     async getMe(userId: string) {
         const user = await prisma.user.findUnique({
             where: { id: userId },
@@ -82,7 +101,7 @@ export class AuthService {
         if (!user) {
             throw new Error("USER_NOT_FOUND");
         }
-        
+
         return user;
     }
 }

@@ -9,6 +9,7 @@ const authController = new AuthController();
 authRouter.post('/register', authLimiter, (req, res) => authController.register(req, res));
 authRouter.post('/login', authLimiter, (req, res) => authController.login(req, res));
 authRouter.post('/logout', (req, res) => authController.logout(req, res));
+authRouter.patch('/me', authMiddleware, (req, res) => authController.updateMe(req, res));
 authRouter.get('/me', authMiddleware, (req, res) => authController.me(req, res));
 
 export default authRouter;
